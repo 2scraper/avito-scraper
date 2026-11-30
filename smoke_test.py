@@ -2417,6 +2417,7 @@ PW_CLOSED = ("TargetClosedError",
              "Page.wait_for_timeout: Target page, context or browser has been closed")
 PP_CLOSED = ("NetworkError", "Protocol Error (Runtime.callFunctionOn): Session closed. "
                              "Most likely the page has been closed.")
+PP_IN_FLIGHT = ("NetworkError", "Protocol error Runtime.callFunctionOn: Target closed.")
 SE_CLOSED = ("InvalidSessionIdException",
              "Message: invalid session id: session deleted as the browser has closed the connection")
 SE_DRIVER_GONE = ("MaxRetryError",
@@ -2471,7 +2472,8 @@ def test_a_browser_that_closes_mid_run_keeps_the_rows_gathered_before_it():
     retry (that is for exit 5). A browser that went away is a transport fault:
     exit 6 with the rows kept, exit 5 before any row."""
     import browser_bridge
-    for name, (t, m) in (("playwright", PW_CLOSED), ("pyppeteer", PP_CLOSED), ("selenium", SE_CLOSED),
+    for name, (t, m) in (("playwright", PW_CLOSED), ("pyppeteer", PP_CLOSED),
+                         ("pyppeteer, a read in flight", PP_IN_FLIGHT), ("selenium", SE_CLOSED),
                          ("selenium with chromedriver gone", SE_DRIVER_GONE)):
         check("browser_gone recognises %s's closed browser" % name, browser_bridge.browser_gone(_gone(t, m)))
     for t, m in NAVIGATING:
