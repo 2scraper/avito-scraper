@@ -667,6 +667,13 @@ listing, item and seller pages in a real browser — a plain HTTP client was
 refused 6 of 6 times — and takes the data from the page's embedded JSON
 state or its markup (`price_source` says which).
 
+### Is there an Avito scraper API?
+
+No hosted API: this is a command-line tool you run yourself, and one command
+writes the rows to JSON and CSV with a `.meta.json` file beside them that
+records whether the run completed. To run it on a schedule, put the
+[Quick start](#quick-start) command in cron or a CI job.
+
 ### Is it legal to scrape avito.ru?
 
 This is not legal advice. Scraping public pages is permitted in many
