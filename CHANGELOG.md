@@ -30,6 +30,11 @@ entry in a blockquote.
 
 ### Fixed
 
+* **Selenium: a chromedriver that dies mid-run is a transport error, not "no results".**
+  > Behaviour change: such a run now exits **5** (or **6** with rows) instead of **4**.
+
+  With chromedriver itself gone, every page read failed with `MaxRetryError` on the local `/session/…` call; the driver swallowed it, the page read as empty, and the run ended as a genuine zero-results listing. That error is now recognised as the browser being gone, like a closed Chrome.
+
 * **A browser that closes mid-run no longer crashes the run or throws away its rows.**
   > Behaviour change: such a run now exits **6** (partial, the rows gathered before it written) or **5** (no row yet), instead of **1** (crash).
 
